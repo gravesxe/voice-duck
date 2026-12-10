@@ -8,7 +8,7 @@ clients (Equibop, Vesktop), Mumble, or TeamSpeak.
   in pavucontrol or `wpctl`. Your own levels are never changed, and WirePlumber saves nothing to disk.
 - **Detects speech by listening.** A passive capture stream on each of the voice app's playback streams measures
   the level, so it doesn't need a Discord plugin or bot.
-- **Is lightweight.** It's a single-threaded, event-driven Rust program using native PipeWire, about 10 MB of RAM.
+- **Lightweight.** It's a single-threaded, event-driven Rust program using native PipeWire, about 10 MB of RAM.
   It only does work while the voice app's stream is running.
 - **Cleans up after itself.** On SIGTERM it restores every stream before exiting. After a crash, the next start
   resets any stream that was left lowered.
