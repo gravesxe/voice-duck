@@ -2,7 +2,7 @@
 
 Lowers every other app's audio while someone is speaking in your voice chat, then brings it back when they stop.
 It's built for PipeWire on Linux and works with any voice app that has its own playback stream, such as Discord
-clients (Equibop, Vesktop), Mumble or TeamSpeak.
+clients (Equibop, Vesktop), Mumble, or TeamSpeak.
 
 - **Leaves your volumes alone.** It ramps each stream's separate `volume` multiplier, not the per-app volume shown
   in pavucontrol or `wpctl`. Your own levels are never changed, and WirePlumber saves nothing to disk.
@@ -20,15 +20,15 @@ voice-duck --source APP... [--exclude APP]... [--duck-volume 25] [--threshold-db
            [--attack-ms 80] [--hold-ms 700] [--release-ms 900]
 ```
 
-| Option | Default | Meaning |
-| --- | --- | --- |
-| `--source APP` | required | Voice app whose speech triggers ducking. Repeat it for several apps. |
-| `--exclude APP` | none | App that is never lowered. Everything else that isn't a source is lowered. |
-| `--duck-volume` | `25` | Volume other apps play at while someone speaks, in % of their own volume. |
-| `--threshold-db` | `50` | Voice-stream RMS level (−dBFS) that counts as speech. |
-| `--attack-ms` | `80` | Fade-down time. |
-| `--hold-ms` | `700` | How long apps stay lowered after speech stops. |
-| `--release-ms` | `900` | Fade-up time. |
+| Option           | Default  | Meaning                                                                    |
+| ---------------- | -------- | -------------------------------------------------------------------------- |
+| `--source APP`   | required | Voice app whose speech triggers ducking. Repeat it for several apps.       |
+| `--exclude APP`  | none     | App that is never lowered. Everything else that isn't a source is lowered. |
+| `--duck-volume`  | `25`     | Volume other apps play at while someone speaks, in % of their own volume.  |
+| `--threshold-db` | `50`     | Voice-stream RMS level (−dBFS) that counts as speech.                      |
+| `--attack-ms`    | `80`     | Fade-down time.                                                            |
+| `--hold-ms`      | `700`    | How long apps stay lowered after speech stops.                             |
+| `--release-ms`   | `900`    | Fade-up time.                                                              |
 
 `APP` is matched case-insensitively against a stream's `application.name` or `node.name`. A trailing `*` matches
 a prefix, which helps for streams whose names contain a process ID. To list the playback streams that are
