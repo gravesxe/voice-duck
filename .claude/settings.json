@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Caveman mode is always on for this project: invoke the caveman:caveman skill now and reply caveman-style for the whole session.'"
+          }
+        ]
+      }
+    ]
+  }
+}
