@@ -1,0 +1,19 @@
+[package]
+name = "voice-duck"
+version = "0.1.0"
+edition = "2024"
+description = "Duck every other app's audio while someone speaks in a voice app (PipeWire)"
+license = "MIT"
+repository = "https://github.com/gravesxe/voice-duck"
+keywords = ["pipewire", "audio", "ducking", "discord", "linux"]
+categories = ["multimedia::audio", "command-line-utilities"]
+
+[dependencies]
+pipewire = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
